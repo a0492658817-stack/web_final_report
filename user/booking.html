@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Booking | Booking</title>
+    <link rel="stylesheet" href="css/user.css">
+    <script src="../shared/api.js" defer></script>
+    <script src="js/booking.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+    <a class="brand" href="index.html">Room Booking</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="status.html">Booking Status</a>
+    </nav>
+</header>
+
+<main class="container narrow">
+    <section class="page-intro">
+        <p class="eyebrow">RESERVATION REQUEST</p>
+        <h1>Book a Study Room</h1>
+        <p>Enter your contact information to submit a booking.</p>
+    </section>
+
+    <section class="panel">
+        <h2>Selected Room</h2>
+
+        <div id="selectedRoom" class="booking-summary"></div>
+
+        <form id="bookingForm" class="form-stack">
+
+            <label>Full Name
+                <input type="text" id="studentName"
+                       maxlength="100"
+                       placeholder="Enter your name" required>
+            </label>
+
+            <label>Email Address
+                <input type="email" id="studentEmail"
+                       maxlength="150"
+                       placeholder="name@example.com" required>
+            </label>
+
+            <p class="hint">
+                Your request will remain Pending until staff confirm it.
+            </p>
+
+            <button type="submit" class="btn btn-primary">
+                Send Booking Request
+            </button>
+
+            <a href="index.html" class="btn btn-secondary">
+                Back to Home
+            </a>
+
+            <p id="formMessage" class="message"></p>
+        </form>
+    </section>
+</main>
+
+<footer class="site-footer">
+    Room Booking · Library Study Room Reservation
+</footer>
+
+</body>
+</html>

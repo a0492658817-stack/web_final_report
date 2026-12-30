@@ -1,0 +1,52 @@
+test_admin_authentication (test_server.BookingFlow.test_admin_authentication) ... 127.0.0.1 - - [30/Dec/2026 17:14:20] POST /api/admin/login 200 -
+127.0.0.1 - - [30/Dec/2026 17:14:20] GET /api/admin/bookings 401 -
+127.0.0.1 - - [30/Dec/2026 17:14:20] PATCH /api/admin/rooms/R101 401 -
+127.0.0.1 - - [30/Dec/2026 17:14:20] POST /api/admin/login 401 -
+127.0.0.1 - - [30/Dec/2026 17:14:20] GET /api/admin/session 200 -
+127.0.0.1 - - [30/Dec/2026 17:14:20] POST /api/admin/logout 200 -
+127.0.0.1 - - [30/Dec/2026 17:14:20] GET /api/admin/bookings 401 -
+127.0.0.1 - - [30/Dec/2026 17:14:20] GET /api/rooms 200 -
+127.0.0.1 - - [30/Dec/2026 17:14:20] GET /api/health 200 -
+127.0.0.1 - - [30/Dec/2026 17:14:20] GET /admin/ 302 -
+127.0.0.1 - - [30/Dec/2026 17:14:20] GET /admin/login.html 200 -
+ok
+test_capacity_and_adjacent_slots (test_server.BookingFlow.test_capacity_and_adjacent_slots) ... 127.0.0.1 - - [30/Dec/2026 17:14:20] POST /api/admin/login 200 -
+127.0.0.1 - - [30/Dec/2026 17:14:20] POST /api/bookings 400 -
+127.0.0.1 - - [30/Dec/2026 17:14:20] POST /api/bookings 201 -
+127.0.0.1 - - [30/Dec/2026 17:14:20] POST /api/bookings 201 -
+127.0.0.1 - - [30/Dec/2026 17:14:20] GET /api/rooms 200 -
+ok
+test_complete_flow (test_server.BookingFlow.test_complete_flow) ... 127.0.0.1 - - [30/Dec/2026 17:14:21] POST /api/admin/login 200 -
+127.0.0.1 - - [30/Dec/2026 17:14:21] POST /api/bookings 201 -
+127.0.0.1 - - [30/Dec/2026 17:14:21] POST /api/bookings 409 -
+127.0.0.1 - - [30/Dec/2026 17:14:21] GET /api/admin/bookings 200 -
+127.0.0.1 - - [30/Dec/2026 17:14:21] PATCH /api/admin/bookings/RB24CEB308DBE7 200 -
+127.0.0.1 - - [30/Dec/2026 17:14:21] GET /api/booking-status 200 -
+127.0.0.1 - - [30/Dec/2026 17:14:21] PATCH /api/admin/bookings/RB24CEB308DBE7 200 -
+127.0.0.1 - - [30/Dec/2026 17:14:21] GET /api/booking-status 200 -
+127.0.0.1 - - [30/Dec/2026 17:14:21] PATCH /api/admin/bookings/RB24CEB308DBE7 409 -
+127.0.0.1 - - [30/Dec/2026 17:14:21] POST /api/bookings 201 -
+ok
+test_database_not_served (test_server.BookingFlow.test_database_not_served) ... 127.0.0.1 - - [30/Dec/2026 17:14:21] POST /api/admin/login 200 -
+127.0.0.1 - - [30/Dec/2026 17:14:21] code 404, message Not Found
+127.0.0.1 - - [30/Dec/2026 17:14:21] GET /backend/room_booking.sqlite3 404 -
+127.0.0.1 - - [30/Dec/2026 17:14:21] code 404, message File not found
+127.0.0.1 - - [30/Dec/2026 17:14:21] GET /user/%2e%2e/backend/server.py 404 -
+ok
+test_private_file_not_served (test_server.BookingFlow.test_private_file_not_served) ... 127.0.0.1 - - [30/Dec/2026 17:14:22] POST /api/admin/login 200 -
+127.0.0.1 - - [30/Dec/2026 17:14:22] code 404, message Not Found
+127.0.0.1 - - [30/Dec/2026 17:14:22] GET /backend/server.py 404 -
+ok
+test_room_closure (test_server.BookingFlow.test_room_closure) ... 127.0.0.1 - - [30/Dec/2026 17:14:22] POST /api/admin/login 200 -
+127.0.0.1 - - [30/Dec/2026 17:14:22] PATCH /api/admin/rooms/R101 200 -
+127.0.0.1 - - [30/Dec/2026 17:14:22] GET /api/rooms 200 -
+127.0.0.1 - - [30/Dec/2026 17:14:22] POST /api/bookings 409 -
+127.0.0.1 - - [30/Dec/2026 17:14:22] PATCH /api/admin/rooms/R101 200 -
+127.0.0.1 - - [30/Dec/2026 17:14:22] POST /api/bookings 201 -
+127.0.0.1 - - [30/Dec/2026 17:14:22] PATCH /api/admin/rooms/R102 400 -
+ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.199s
+
+OK

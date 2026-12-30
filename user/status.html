@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Booking | Status</title>
+    <link rel="stylesheet" href="css/user.css">
+    <script src="../shared/api.js" defer></script>
+    <script src="js/status.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+    <a class="brand" href="index.html">Room Booking</a>
+    <nav>
+        <a href="index.html">Home</a>
+        <a class="active" href="status.html">Booking Status</a>
+    </nav>
+</header>
+
+<main class="container narrow">
+    <section class="page-intro">
+        <p class="eyebrow">CHECK YOUR REQUEST</p>
+        <h1>Booking Status</h1>
+        <p>Enter your booking number and email address.</p>
+    </section>
+
+    <section class="panel">
+        <form id="statusForm" class="form-stack">
+
+            <label>Booking Number
+                <input type="text" id="bookingNumber"
+                       placeholder="e.g. RB12345678" required>
+            </label>
+
+            <label>Email Address
+                <input type="email" id="email"
+                       placeholder="name@example.com" required>
+            </label>
+
+            <button type="submit" class="btn btn-primary">
+                Check Status
+            </button>
+
+            <p id="lookupMessage" class="message"></p>
+        </form>
+
+        <div id="bookingResult" class="result-card" hidden></div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    Room Booking · Library Study Room Reservation
+</footer>
+
+</body>
+</html>
